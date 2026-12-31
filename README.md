@@ -10,9 +10,10 @@ V Bashi spusť tento blok. Použije nový adresář v domovské složce, ověř�
 (
   set -e
   test "$(uname -m)" = x86_64
-  cd "$(mktemp -d "$HOME/dev-setup.XXXXXXXX")"
+  dir=$(mktemp -d "$HOME/dev-setup.XXXXXXXX")
+  cd "$dir"
   pwd
-  curl -fsSL --proto '=https' --proto-redir '=https' https://github.com/tadeasdataobjects/dev-setup/releases/download/v0.1.0/dev-setup-linux-amd64 -o dev-setup
+  curl -qfsSL --proto '=https' --proto-redir '=https' https://raw.githubusercontent.com/tadeasdataobjects/dev-setup/v0.1.0/dev-setup-linux-amd64 -o dev-setup
   echo '75e1e44a10010b379856555389fabc2561e0c68d25ae54a8c9338a7e0ef12174  dev-setup' | sha256sum -c -
   chmod 700 dev-setup
   ./dev-setup menu
